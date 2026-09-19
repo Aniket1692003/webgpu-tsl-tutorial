@@ -1,7 +1,7 @@
-import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { uv } from 'three/tsl'
-
+import { color, positionLocal, vec2, vec4 } from 'three/tsl'
+import * as THREE from 'three/webgpu'
+import { TransformControls } from 'three/addons/controls/TransformControls.js'
 /**
  * Base
  */
@@ -90,11 +90,23 @@ renderer.setClearColor(0x111111)
 
     const material = new THREE.MeshStandardNodeMaterial()
 
+    const foo = color('midnightblue')
+    material.outputNode =  vec4(positionLocal)
+
     const mesh = new THREE.Mesh(geometry, material)
     mesh.castShadow = true
     mesh.receiveShadow = true
     mesh.position.y = 1
     scene.add(mesh)
+
+    const transformControls = new TransformControls(camera, canvas)
+    transformControls.attach(mesh)
+    scene.add(transformControls.getHelper())
+
+    transformControls.addEventListener('dragging-changed', (event) =>
+        {
+            controls.enabled = !event.value
+        })
 }
 
 /**
