@@ -1,7 +1,7 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { color, positionLocal, vec2, vec4 } from 'three/tsl'
-import * as THREE from 'three/webgpu'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
+import { color, normalView, screenCoordinate, screenUV, vec4, viewportUV } from 'three/tsl'
+import * as THREE from 'three/webgpu'
 /**
  * Base
  */
@@ -91,12 +91,12 @@ renderer.setClearColor(0x111111)
     const material = new THREE.MeshStandardNodeMaterial()
 
     const foo = color('midnightblue')
-    material.outputNode =  vec4(positionLocal)
+    material.outputNode =  vec4(viewportUV, 0, 1)
 
     const mesh = new THREE.Mesh(geometry, material)
     mesh.castShadow = true
     mesh.receiveShadow = true
-    mesh.position.y = 1
+    mesh.position.y = 1 
     scene.add(mesh)
 
     const transformControls = new TransformControls(camera, canvas)
