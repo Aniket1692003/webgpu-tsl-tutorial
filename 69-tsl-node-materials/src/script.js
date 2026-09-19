@@ -1,6 +1,6 @@
-import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { vec3, float, uv, checker, vec2, time, positionLocal, sin, vec4 } from 'three/tsl'
+import { checker, mx_noise_vec3, positionLocal, sin, time, uv, vec2, vec3, vertexStage } from 'three/tsl'
+import * as THREE from 'three/webgpu'
 
 /**
  * Base
@@ -77,8 +77,11 @@ renderer.setClearColor(0x111111)
     const material = new THREE.MeshStandardNodeMaterial({ map: textureColor, transparent: true })
 
     const fade = uv().sub(0.5).length().smoothstep(0.5, 0.2)
-
     material.opacityNode = fade
+
+    const noise = vertexStage(mx_noise_vec3(uv().mul(4)))
+    material.colorNode = noise
+
     
     const mesh = new THREE.Mesh(geometry, material)
     mesh.rotation.x = - Math.PI * 0.5
