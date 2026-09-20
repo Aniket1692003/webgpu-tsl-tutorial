@@ -1,6 +1,6 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
-import { color, normalView, screenCoordinate, screenUV, userData, vec4, viewportUV } from 'three/tsl'
+import { attribute, checker, color, materialColor, normalView, screenCoordinate, screenUV, userData, uv, vec3, vec4, viewportUV } from 'three/tsl'
 import * as THREE from 'three/webgpu'
 /**
  * Base
@@ -75,6 +75,8 @@ renderer.setClearColor(0x111111)
     const geometry = new THREE.PlaneGeometry(10, 10, 10, 10)
 
     const material = new THREE.MeshStandardNodeMaterial({ map: textureColor })
+    const pattern = vec3(checker(uv().mul(4)))
+    material.colorNode = materialColor.mul(pattern)
 
     const mesh = new THREE.Mesh(geometry, material)
     mesh.rotation.x = - Math.PI * 0.5
@@ -90,26 +92,13 @@ renderer.setClearColor(0x111111)
 
     const material = new THREE.MeshStandardNodeMaterial()
 
-    material.outputNode =  vec4(userData('toto'), 1)
+    material.outputNode =  vec4(attribute('position'),1, 1)
 
     const mesh = new THREE.Mesh(geometry, material)
-    mesh.userData.toto = new THREE.Color('red')
     mesh.castShadow = true
     mesh.receiveShadow = true
     mesh.position.y = 1 
     scene.add(mesh)
-
-    setTimeout(() => {
-        mesh.userData.toto = new THREE.Color('blue')
-    }, 1000)
-
-    setTimeout(() => {
-        mesh.userData.toto = new THREE.Color('green')
-    }, 2000)
-
-    setTimeout(() => {
-        mesh.userData.toto = new THREE.Color('yellow')
-    }, 3000)
 
     const transformControls = new TransformControls(camera, canvas)
     transformControls.attach(mesh)
