@@ -1,8 +1,8 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
-import { attribute, checker, color, materialColor, normalView, screenCoordinate, screenUV, userData, uv, vec3, vec4, viewportUV } from 'three/tsl'
-import * as THREE from 'three/webgpu'
 import { Inspector } from 'three/addons/inspector/Inspector.js'
+import { attribute, checker, materialColor, uv, vec3, vec4 } from 'three/tsl'
+import * as THREE from 'three/webgpu'
 
 /**
  * Base
