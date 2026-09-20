@@ -67,6 +67,7 @@ renderer.setSize(sizes.width, sizes.height)
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.setClearColor(0x111111)
 renderer.inspector = new Inspector()
+renderer.inspector.addTab(new TSLGraphEditor())
 await renderer.init()
 
 /**
@@ -96,6 +97,7 @@ await renderer.init()
     const geometry = new THREE.TorusKnotGeometry(0.5, 0.24, 128, 32)
 
     const material = new THREE.MeshStandardNodeMaterial()
+    material.userData.graphId = 'torus-physical'
 
     const mesh = new THREE.Mesh(geometry, material)
     mesh.castShadow = true
