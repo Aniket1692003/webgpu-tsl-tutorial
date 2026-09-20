@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { uv } from 'three/tsl'
+import { Inspector } from 'three/addons/inspector/Inspector.js'
 
 /**
  * Base
@@ -64,6 +65,8 @@ renderer.shadowMap.type = THREE.PCFShadowMap
 renderer.setSize(sizes.width, sizes.height)
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.setClearColor(0x111111)
+renderer.inspector = new Inspector()
+await renderer.init()
 
 /**
  * Floor
