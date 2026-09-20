@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { uv } from 'three/tsl'
+import { uv, time } from 'three/tsl'
 import { Inspector } from 'three/addons/inspector/Inspector.js'
 import TSLGraphEditor from 'three/addons/inspector/extensions/tsl-graph/TSLGraphEditor.js'
 
@@ -106,6 +106,8 @@ await renderer.init()
     gui.add(material, 'metalness', 0, 1)
     gui.addColor(material, 'color')
     gui.add(material, 'wireframe')
+
+    material.colorNode = time.sin()
 
     const mesh = new THREE.Mesh(geometry, material)
     mesh.castShadow = true
