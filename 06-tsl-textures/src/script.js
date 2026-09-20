@@ -2,7 +2,7 @@ import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
 import { Inspector } from 'three/addons/inspector/Inspector.js'
-import { uv, texture, vec2, rotateUV } from 'three/tsl'
+import { uv, texture, vec2, rotateUV, triplanarTexture, positionLocal, normalLocal, float } from 'three/tsl'
 
 /**
  * Base
@@ -105,6 +105,8 @@ renderer.inspector = new Inspector()
     const geometry = new THREE.TorusKnotGeometry(0.5, 0.24, 128, 32)
 
     const material = new THREE.MeshStandardNodeMaterial()
+
+    material.colorNode = triplanarTexture(texture(uvChecker), null, null, float(1), positionLocal, normalLocal)
 
     const mesh = new THREE.Mesh(geometry, material)
     mesh.castShadow = true
