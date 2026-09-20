@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { uv } from 'three/tsl'
 import { Inspector } from 'three/addons/inspector/Inspector.js'
+import TSLGraphEditor from 'three/addons/inspector/extensions/tsl-graph/TSLGraphEditor.js'
 
 /**
  * Base
@@ -79,7 +80,7 @@ await renderer.init()
 
     const material = new THREE.MeshStandardNodeMaterial({ map: textureColor, transparent: true })
 
-    const fade = uv().sub(0.5).length().smoothstep(0.5, 0.2)
+    const fade = uv().sub(0.5).length().smoothstep(0.5, 0.2).debug().toInspector('FloorFade')
     material.opacityNode = fade
 
     const mesh = new THREE.Mesh(geometry, material)
