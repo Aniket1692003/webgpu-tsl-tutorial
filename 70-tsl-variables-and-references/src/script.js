@@ -2,6 +2,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
 import { attribute, checker, color, materialColor, normalView, screenCoordinate, screenUV, userData, uv, vec3, vec4, viewportUV } from 'three/tsl'
 import * as THREE from 'three/webgpu'
+import { Inspector } from 'three/addons/inspector/Inspector.js'
+
 /**
  * Base
  */
@@ -57,13 +59,16 @@ controls.enableDamping = true
  */
 const renderer = new THREE.WebGPURenderer({
     canvas: canvas,
-    antialias: true
+    antialias: true,
+    forceWebGL: false
 })
 renderer.shadowMap.enabled = true
 renderer.shadowMap.type = THREE.PCFShadowMap
 renderer.setSize(sizes.width, sizes.height)
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 renderer.setClearColor(0x111111)
+renderer.inspector = new Inspector()
+await renderer.init()
 
 /**
  * Floor
