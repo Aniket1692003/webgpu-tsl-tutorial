@@ -1,8 +1,9 @@
-import * as THREE from 'three/webgpu'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
 import { Inspector } from 'three/addons/inspector/Inspector.js'
-import { uv, texture, vec2, rotateUV, triplanarTexture, positionLocal, normalLocal, float } from 'three/tsl'
+import { materialColor } from 'three/src/nodes/accessors/MaterialNode.js'
+import { float, normalLocal, positionLocal, texture, triplanarTexture, uv, mix, oscSine, time } from 'three/tsl'
+import * as THREE from 'three/webgpu'
 
 /**
  * Base
@@ -84,10 +85,12 @@ renderer.inspector = new Inspector()
 {
     const geometry = new THREE.PlaneGeometry(10, 10, 10, 10)
 
-    const material = new THREE.MeshStandardNodeMaterial({ //map: uvChecker, 
+    const material = new THREE.MeshStandardNodeMaterial({ color: 'crimson', 
         transparent: true })
 
-    material.colorNode = texture(uvChecker, rotateUV(uv().mul(3), -1, vec2(0,0)))
+    const oscillation =  oscSine(time.mul(0.2))
+
+    material.colorNode = mix(texture(uvChecker).rgb, materialColor, oscillation )
 
     const fade = uv().sub(0.5).length().smoothstep(0.5, 0.2)
     material.opacityNode = fade
@@ -96,6 +99,10 @@ renderer.inspector = new Inspector()
     mesh.rotation.x = - Math.PI * 0.5
     mesh.receiveShadow = true
     scene.add(mesh)
+
+    // Tweaks
+    const gui =  renderer.inspector.createParameters('Floor')
+    gui.addColor(material, 'color')
 }
 
 /**
